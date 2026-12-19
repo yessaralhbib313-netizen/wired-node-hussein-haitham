@@ -1560,19 +1560,21 @@ async function gsClick(){
   try{
     await ytLoadGoogleIdentity();
     google.accounts.oauth2.initTokenClient({
-      client_id:client,scope:'openid profile https://www.googleapis.com/auth/youtube.force-ssl',
+      client_id:client,scope:'openid profile email',
       error_callback:e=>{const t=(e&&e.type)||'';gsMsg(t==='popup_closed'?'Sign-in window was closed before finishing.':t==='popup_failed_to_open'?'Could not open the Google sign-in window. Check popup blockers.':'Google sign-in failed: '+((e&&(e.message||e.error))||t||'invalid_request'))},
       callback:async resp=>{
         if(resp.error){gsMsg('Google sign-in failed: '+resp.error);return}
         try{
-          gToken=resp.access_token;ytAccessToken=gToken;
+          // Keep the basic Google session separate from the optional YouTube token.
+          // YouTube authorization is requested only when a YouTube action needs it.
+          gToken=resp.access_token;ytAccessToken='';
           const r=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+gToken}});
           const j=await r.json();if(!r.ok)throw new Error('profile');
           gUser={name:j.name||j.given_name||'Google',picture:j.picture||''};
           gsRender();gsMsg('Signed in.');
         }catch(e){gsMsg('Could not read your Google profile.')}
       }
-    }).requestAccessToken({prompt:'select_account'});
+    }).requestAccessToken({prompt:'select_account',scope:'openid profile email'});
   }catch(e){gsMsg(e.message||'Google sign-in unavailable.')}
 }
 $('#gs-btn').onclick=gsClick;
