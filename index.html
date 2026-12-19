@@ -1775,13 +1775,7 @@ const initPage=location.hash.replace('#','');
 render(order.includes(initPage)?initPage:'about');
 
 const boot=$('#boot');
-const bootLines=['INITIALIZING WIRED NODE 001','CHECKING LOCAL INTERFACE ........ OK','ESTABLISHING SECURE HANDSHAKE .... OK','AUDIO SYNTHESIZER ............... READY','LOADING PERSONAL ENVIRONMENT .... OK','SIGNAL STATUS ................... STABLE'];
-boot.innerHTML='<div class="boot-shell"><div class="boot-titlebar"><span><i class="boot-mark">W</i> Hussein Haitham — Wired Node</span><span class="boot-window-buttons"><b>_</b><b>□</b><b>×</b></span></div><div class="boot-menu"><span>File</span><span>View</span><span>Help</span></div><div class="boot-content"><div class="boot-brand">WIRED NODE <span>001</span></div><div class="boot-sub">PERSONAL HOMEPAGE // ESTABLISHING CONNECTION</div><div class="boot-log" id="boot-log"></div><div class="boot-progress"><i id="boot-fill"></i></div><div class="boot-foot"><span id="boot-state">SYSTEM STARTUP</span><span class="boot-skip">CLICK / PRESS ANY KEY TO SKIP</span></div></div></div>';
-const bootLog=$('#boot-log'),bootFill=$('#boot-fill'),bootState=$('#boot-state');let bootIndex=0,bootTimer;
-function hideBoot(){if(!boot.isConnected)return;clearInterval(bootTimer);boot.style.opacity=0;setTimeout(()=>boot.remove(),560);removeEventListener('keydown',skipBoot)}
-function skipBoot(e){if(e&&e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;hideBoot()}
-function runBoot(){const line=document.createElement('div');line.className='boot-line';line.textContent=bootLines[bootIndex];bootLog.append(line);bootIndex++;bootFill.style.width=(bootIndex/bootLines.length*100)+'%';bootState.textContent='LOADING '+Math.round(bootIndex/bootLines.length*100)+'%';if(bootIndex>=bootLines.length){clearInterval(bootTimer);bootState.textContent='NODE READY';setTimeout(hideBoot,950)}}
-bootTimer=setInterval(runBoot,360);boot.onclick=hideBoot;addEventListener('keydown',skipBoot);
+if(boot)boot.remove();
 </script>
 </body>
 </html>
