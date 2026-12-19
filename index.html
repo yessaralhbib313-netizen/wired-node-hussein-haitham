@@ -1113,7 +1113,8 @@ function bindYouTube(){
 }
 
 let ytAccessToken='',ytCurrentVideo='',ytCurrentChannel='';
-const ytClientId=()=>{try{return localStorage.getItem('yt_client_id')||''}catch(e){return ''}};
+const DEFAULT_GOOGLE_CLIENT_ID='35010001136-b1u39tje51qhodvla987dlnn0de5lms3.apps.googleusercontent.com';
+const ytClientId=()=>{try{return localStorage.getItem('yt_client_id')||DEFAULT_GOOGLE_CLIENT_ID}catch(e){return DEFAULT_GOOGLE_CLIENT_ID}};
 function ytAuthStatus(msg){const el=$('#yt-auth-status');if(el)el.textContent=msg}
 function ytSetAuthUI(){
   const signed=!!ytAccessToken,like=$('#yt-like'),sub=$('#yt-subscribe');
